@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Todo List</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>My Todo List</h1>
+    <ul>
+        {% for task in todos %}
+            <li>{{ task }} 
+                <a href="{{ url_for('delete', task_id=loop.index0) }}">Delete</a>
+            </li>
+        {% endfor %}
+    </ul>
+    <a href="{{ url_for('add') }}">Add New Task</a>
+</body>
+</html>
+
